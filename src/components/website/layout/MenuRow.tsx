@@ -3,18 +3,21 @@ import Link from "next/link";
 
 export function MenuRow({
 	children,
+	href,
 	onClick,
 }: {
 	children: string;
+	href?: string;
 	onClick?: () => void;
 }) {
 	return (
 		<Link
 			className="group flex h-[58px] items-center justify-between px-4 font-medium text-[17px] text-foreground transition-colors hover:bg-menu-hover"
 			href={
-				children === "Contact"
+				href ??
+				(children === "Contact"
 					? "/contact-us"
-					: `#${children.toLowerCase().replaceAll(" ", "-")}`
+					: `#${children.toLowerCase().replaceAll(" ", "-")}`)
 			}
 			onClick={onClick}
 		>

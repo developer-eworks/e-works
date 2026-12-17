@@ -1,13 +1,21 @@
-const companyLinks = ["Careers", "Contact", "Legal Information"];
-const serviceLinks = [
-	"Websites",
-	"Engineering",
-	"SEO",
-	"Digital Marketing",
-	"Creative",
-	"Content Creation",
+import { serviceOfferings } from "@/data/website/services";
+
+const companyLinks = [
+	{ label: "Careers", href: "/company/careers" },
+	{ label: "Contact", href: "/company/contact" },
+	{ label: "Legal Information", href: "/company/legal-information" },
 ];
-const resourceLinks = ["Blogs", "Articles", "News"];
+
+const serviceLinks = serviceOfferings.map((service) => ({
+	label: service.title,
+	href: `/services/${service.id}`,
+}));
+const resourceLinks = [
+	{ label: "All resources", href: "/resources" },
+	{ label: "Insights", href: "/resources?type=insight" },
+	{ label: "Guides", href: "/resources?type=guide" },
+	{ label: "News", href: "/resources?type=news" },
+];
 
 export const menuConfigs = {
 	services: {

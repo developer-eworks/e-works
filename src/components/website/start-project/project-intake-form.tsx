@@ -29,12 +29,9 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-	budgetOptions,
-	contact,
-	timelineOptions,
-} from "@/data/website/contact";
+import { contact } from "@/data/website/contact";
 import { serviceOfferings } from "@/data/website/services";
+import { budgetOptions, timelineOptions } from "@/data/website/start-project";
 import { cn } from "@/lib/utils";
 import { type ContactInput, contactSchema } from "@/lib/validation/contact";
 import { api } from "@/trpc/react";
@@ -90,7 +87,7 @@ const textFields = [
 	},
 ];
 
-export function ContactForm({ available }: { available: boolean }) {
+export function ProjectIntakeForm({ available }: { available: boolean }) {
 	const [submittedData, setSubmittedData] = useState<ContactInput | null>(null);
 
 	const form = useForm<ContactInput>({
@@ -114,11 +111,11 @@ export function ContactForm({ available }: { available: boolean }) {
 	const messageValue = form.watch("message") || "";
 
 	return (
-		<div className="rounded-2xl border border-border/80 bg-surface-default p-6 shadow-sm sm:p-10 lg:p-12">
+		<div className="border border-border bg-surface-default p-6 sm:p-10 lg:p-12">
 			{/* Form Header */}
 			<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 				<div>
-					<div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 font-medium text-primary text-xs">
+					<div className="inline-flex items-center gap-2 border border-primary/20 bg-primary/5 px-3 py-1 font-medium text-primary text-xs">
 						<Sparkles className="size-3.5" />
 						<span>Project Enquiry</span>
 					</div>
@@ -130,7 +127,7 @@ export function ContactForm({ available }: { available: boolean }) {
 					</h2>
 				</div>
 				<a
-					className="inline-flex items-center gap-2 rounded-lg border border-border px-3.5 py-2 font-medium text-muted-foreground text-xs transition-all hover:border-primary hover:text-foreground hover:shadow-sm"
+					className="inline-flex items-center gap-2 border border-border px-3.5 py-2 font-medium text-muted-foreground text-xs transition-all hover:border-primary hover:text-foreground"
 					href={contact.calendarUrl}
 					rel="noopener noreferrer"
 					target="_blank"
@@ -220,7 +217,7 @@ export function ContactForm({ available }: { available: boolean }) {
 													return (
 														<label
 															className={cn(
-																"group relative flex cursor-pointer select-none flex-col justify-between rounded-xl border p-3.5 transition-all",
+																"group relative flex cursor-pointer select-none flex-col justify-between border p-3.5 transition-all",
 																isChecked
 																	? "border-primary bg-primary/5 shadow-xs ring-1 ring-primary/40"
 																	: "border-border/90 bg-background hover:border-primary/50 hover:bg-surface-hover/70",
@@ -309,7 +306,7 @@ export function ContactForm({ available }: { available: boolean }) {
 													return (
 														<button
 															className={cn(
-																"flex items-center gap-2 rounded-lg border px-3.5 py-2 font-medium text-xs transition-all sm:text-sm",
+																"flex items-center gap-2 border px-3.5 py-2 font-medium text-xs transition-all sm:text-sm",
 																isSelected
 																	? "border-primary bg-primary text-primary-foreground shadow-xs"
 																	: "border-border/90 bg-background text-foreground hover:border-primary/50 hover:bg-surface-hover",
@@ -352,7 +349,7 @@ export function ContactForm({ available }: { available: boolean }) {
 													return (
 														<button
 															className={cn(
-																"flex items-center gap-2 rounded-lg border px-3.5 py-2 font-medium text-xs transition-all sm:text-sm",
+																"flex items-center gap-2 border px-3.5 py-2 font-medium text-xs transition-all sm:text-sm",
 																isSelected
 																	? "border-primary bg-primary text-primary-foreground shadow-xs"
 																	: "border-border/90 bg-background text-foreground hover:border-primary/50 hover:bg-surface-hover",
@@ -401,7 +398,7 @@ export function ContactForm({ available }: { available: boolean }) {
 															<Input
 																{...field}
 																autoComplete={item.autoComplete}
-																className="h-11 rounded-lg border border-border/90 bg-background px-3.5 text-sm shadow-none transition-colors hover:border-border-strong focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
+																className="h-11 rounded-none border border-border/90 bg-background px-3.5 text-sm shadow-none transition-colors hover:border-border-strong focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
 																maxLength={item.maxLength}
 																placeholder={item.placeholder}
 																required={item.required}
@@ -435,7 +432,7 @@ export function ContactForm({ available }: { available: boolean }) {
 											<FormControl>
 												<Textarea
 													{...field}
-													className="min-h-36 resize-y rounded-xl border border-border/90 bg-background p-3.5 text-sm leading-relaxed shadow-none transition-colors hover:border-border-strong focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 sm:text-base"
+													className="min-h-36 resize-y rounded-none border border-border/90 bg-background p-3.5 text-sm leading-relaxed shadow-none transition-colors hover:border-border-strong focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 sm:text-base"
 													maxLength={5000}
 													placeholder="Share your goals, current bottlenecks, or project vision. What does success look like for your business?"
 													required

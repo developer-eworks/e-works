@@ -135,7 +135,7 @@ export function Header() {
 						>
 							Contact Us
 						</Link>
-						<ActionLink className="h-[50px] px-7" href="/contact-us">
+						<ActionLink className="h-[50px] px-7" href="/start-a-project">
 							Start a Project
 						</ActionLink>
 					</div>
@@ -238,15 +238,11 @@ export function Header() {
 									{menuConfigs[menu].links.map((item) => (
 										<Link
 											className="block rounded-md px-2 py-3.5 text-base transition-colors hover:text-primary"
-											href={
-												item === "Contact"
-													? "/contact-us"
-													: `#${item.toLowerCase().replaceAll(" ", "-")}`
-											}
-											key={item}
+											href={item.href}
+											key={typeof item === "string" ? item : item.href}
 											onClick={() => setMobileOpen(false)}
 										>
-											{item}
+											{item.label}
 										</Link>
 									))}
 								</div>
@@ -261,7 +257,10 @@ export function Header() {
 						>
 							Contact Us
 						</ActionLink>
-						<ActionLink href="/contact-us" onClick={() => setMobileOpen(false)}>
+						<ActionLink
+							href="/start-a-project"
+							onClick={() => setMobileOpen(false)}
+						>
 							Start a Project
 						</ActionLink>
 					</div>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ContactPage } from "@/components/website/contact/contact-page";
-import { env } from "@/env";
 
 export const metadata: Metadata = {
 	title: "Contact Us | E-works",
@@ -9,14 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContactUsPage() {
-	return (
-		<ContactPage
-			available={Boolean(
-				env.DATABASE_URL ||
-					(env.RESEND_API_KEY &&
-						env.CONTACT_FROM_EMAIL &&
-						env.CONTACT_TO_EMAIL),
-			)}
-		/>
-	);
+	return <ContactPage />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import type { ServiceOffering as ServiceOfferingData } from "@/data/website/services";
 
 const accentStyles = {
@@ -38,17 +39,17 @@ export function ServiceOffering({
 	const accent = accentStyles[offering.accent];
 
 	return (
-		<motion.button
+		<motion.div
 			animate={{ y: active ? -5 : 0 }}
-			aria-pressed={active}
 			className={`group relative flex min-h-[340px] w-full flex-col justify-between overflow-hidden p-6 text-left transition-colors duration-500 sm:min-h-[380px] sm:p-8 ${active ? accent.active : accent.default}`}
-			onClick={onActivate}
-			onFocus={onActivate}
 			onMouseEnter={onActivate}
-			type="button"
 			whileHover={reducedMotion ? undefined : { y: -5 }}
-			whileTap={reducedMotion ? undefined : { scale: 0.99 }}
 		>
+			<Link
+				aria-label={`Explore ${offering.title}`}
+				className="absolute inset-0 z-20"
+				href={`/services/${offering.id}`}
+			/>
 			<div
 				aria-hidden="true"
 				className={`absolute -right-8 -bottom-12 size-48 rounded-full border-[18px] transition-transform duration-700 sm:size-64 ${accent.shape} ${active ? "rotate-12 scale-110" : "-rotate-12 scale-75"}`}
@@ -66,6 +67,6 @@ export function ServiceOffering({
 					<li key={item}>{item}</li>
 				))}
 			</ul>
-		</motion.button>
+		</motion.div>
 	);
 }
